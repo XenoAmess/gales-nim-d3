@@ -28,10 +28,6 @@ theorem xor_triple (m n c : ℕ) :
   rw [grundy_last_deletion _ _ (by rw [board_positive,RootArea.size]; omega)]
   simp [shiftHeaps,board,RootArea.shape,List.map_replicate,heapXor,cat,copies,Nat.xor_assoc]
 
-def firstSum (f : ℕ → ℕ) : ℕ → ℕ
-  | 0 => 0
-  | n+1 => firstSum f n + f (n+1)
-
 private theorem firstSum_eq (f : ℕ → ℕ) (n : ℕ) :
     firstSum f n = ∑ i ∈ Icc 1 n, f i := by
   induction n with

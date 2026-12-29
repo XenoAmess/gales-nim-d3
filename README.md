@@ -9,3 +9,7 @@ Use Lean 4.36.0 and the locked dependencies. From this directory run `lake exe c
 The time bound counts explicitly priced operations and addressing. It assumes the word costs described in Section 4. The Lean results concern these mathematical specifications. Elapsed times, resource observations and statements about the run logs are empirical. The proof does not certify a C++ compiler, hardware or historical measurements. The limiting question in the conclusion remains open.
 
 MIT license. AI assistance included proof development, checking scripts, drafting and revision.
+
+## Comparator alignment
+
+The D3 reproduction archive contains the original locally checked Lean project. The first full preflight exposed differences in typeclass inference and the names Lean generates for shared pattern matchers across modules. For the external comparison this tree pins the natural-number instances in Challenge, groups the corresponding definitions spells out the two cases in the jump log using Nat.casesOn and uses direct arithmetic lemmas for the three label side conditions. The 112 targets, the mathematical theorem statements, the proof scripts and the dependency pins are unchanged. Use this revision for the full external check.

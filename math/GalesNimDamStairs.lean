@@ -55,10 +55,6 @@ theorem length_lt_shapes (vx : Valid X) (sx : X.Pairwise (· ≥ ·)) :
     rw [card_insert_of_notMem (by simp),prep_card] at num
     exact (Nat.succ_le_succ tail).trans num
 
-def stairs : ℕ → List ℕ
-  | 0 => []
-  | n+1 => (n+1) :: stairs n
-
 theorem stairs_area (k : ℕ) : 2*(stairs k).sum = k*(k+1) := by
   induction k with
   | zero => simp [stairs]

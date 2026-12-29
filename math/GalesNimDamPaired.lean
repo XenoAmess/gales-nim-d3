@@ -21,11 +21,11 @@ def rank (x : Label k) := x.X.sum + x.q
 def read (r h : Nat) (x : Label k) := G r h x.X x.q
 
 def down (x : Label k) (a : 1 < x.q) : Label k :=
-  ⟨x.X, x.q-1, x.valid, x.fits, by omega⟩
+  ⟨x.X, x.q-1, x.valid, x.fits, Nat.sub_pos_of_lt a⟩
 
 def remove (x : Label k) {i : Nat} (m : i ∈ x.X) : Label k :=
   ⟨x.X.erase i, x.q, fun y hy => x.valid y (List.mem_of_mem_erase hy),
-    by rw [List.length_erase_of_mem m]; have := x.fits; omega, x.live⟩
+    by rw [List.length_erase_of_mem m]; exact (Nat.sub_le _ _).trans x.fits, x.live⟩
 
 def shrink (x : Label k) {i : Nat} (m : i ∈ x.X) (b : Nat) (p : 0 < b) : Label k :=
   ⟨b :: x.X.erase i, x.q, by
@@ -34,9 +34,8 @@ def shrink (x : Label k) {i : Nat} (m : i ∈ x.X) (b : Nat) (p : 0 < b) : Label
     · exact p
     · exact x.valid a (List.mem_of_mem_erase h),
     by rw [List.length_cons,List.length_erase_of_mem m]
-       have := x.fits
-       have : 0 < x.X.length := List.length_pos_of_mem m
-       omega, x.live⟩
+       rw [Nat.sub_add_cancel (List.length_pos_of_mem m)]
+       exact x.fits, x.live⟩
 
 def now (x y : Label k) : Prop :=
   (∃ h, y = x.down h) ∨

@@ -2,6 +2,8 @@ module
 
 public import GalesNimThresholdMex
 public import Mathlib.Data.List.Basic
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Order.Interval.Finset.Nat
 
 @[expose] public section
 namespace GalesNim.Threshold
@@ -135,4 +137,24 @@ theorem winning_head_iff {r x y : Nat} {xs : List Nat}
 #print axioms losing_completion_iff
 #print axioms winning_head_iff
 
+end GalesNim.Threshold
+
+namespace GalesNim.Threshold
+def hardCount : List Nat → Nat
+  | [] => 0
+  | x :: xs => hardCount xs + if 1 < x then 1 else 0
+
+def heapXor : List Nat → Nat
+  | [] => 0
+  | x :: xs => x ^^^ heapXor xs
+
+namespace Dam
+open Finset
+/-- Enumerate bounded lists, stopping whenever all the remaining
+padded parts are zero. Filtering for decreasing order follows below. -/
+def candidates : List Nat → Finset (List Nat)
+  | [] => {[]}
+  | x::X => insert [] (((Icc 1 x) ×ˢ candidates X).image fun p => p.1 :: p.2)
+
+end Dam
 end GalesNim.Threshold

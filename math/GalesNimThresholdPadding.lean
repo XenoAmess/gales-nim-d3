@@ -7,10 +7,6 @@ namespace GalesNim.Threshold
 
 open Finset
 
-def hardCount : List Nat → Nat
-  | [] => 0
-  | x :: xs => hardCount xs + if 1 < x then 1 else 0
-
 theorem hardCount_perm {xs ys : List Nat} (p : xs.Perm ys) : hardCount xs = hardCount ys := by
   induction p with
   | nil => rfl

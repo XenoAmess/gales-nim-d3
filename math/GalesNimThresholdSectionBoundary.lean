@@ -7,10 +7,6 @@ namespace GalesNim.Threshold
 
 open Finset
 
-def heapXor : List Nat → Nat
-  | [] => 0
-  | x :: xs => x ^^^ heapXor xs
-
 theorem reductions_xor_ne {xs ys : List Nat} (step : ys ∈ reductions xs) :
     heapXor ys ≠ heapXor xs := by
   induction xs generalizing ys with

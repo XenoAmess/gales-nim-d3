@@ -411,3 +411,14 @@ theorem capSolve_spec {m u r : Nat} (hk : k ≤ C) (hq : m+k+u = r+Q)
 #print axioms cells_cap
 #print axioms capSolve_spec
 end GalesNim.Threshold.Dam.Work
+
+namespace GalesNim.Threshold.Dam
+def stairs : ℕ → List ℕ
+  | 0 => []
+  | n+1 => (n+1) :: stairs n
+
+def firstSum (f : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n+1 => firstSum f n + f (n+1)
+
+end GalesNim.Threshold.Dam

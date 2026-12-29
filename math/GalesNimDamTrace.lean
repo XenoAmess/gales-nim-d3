@@ -32,9 +32,8 @@ def scanLog (X : List ℕ) (r Q T : ℕ) : ℕ → ℕ → Buffer → Buffer →
 
 def jumpLog (X : List ℕ) (r m Q : ℕ) :=
   let a := sweep X r Q 0 ∅
-  visit X r Q 0 ++ (match X.length+m with
-    | 0 => []
-    | n+1 => visit X r Q 1 ++ scanLog X r Q (min (X.length+m) r) n 0 a (nextPage X r Q 0 a))
+  visit X r Q 0 ++ (Nat.casesOn (motive := fun _ => List Cell) (X.length+m) []
+    (fun n => visit X r Q 1 ++ scanLog X r Q (min (X.length+m) r) n 0 a (nextPage X r Q 0 a)))
 
 def capLog (X : List ℕ) (r m Q C : ℕ) :=
   let s := shift C (min (m+X.length) r)
@@ -146,4 +145,16 @@ theorem cap_charges (vx : Valid X) (sx : X.Pairwise (· ≥ ·))
 #print axioms cap_accounts
 #print axioms jump_word_cost
 #print axioms cap_charges
+end GalesNim.Threshold.Dam.Work
+
+namespace GalesNim.Threshold.Dam.Work
+def digit (p : ℕ × ℕ) (b : ℕ) : ℕ × ℕ :=
+  let t := 4*p.2+b
+  let trial := 4*p.1+1
+  if trial ≤ t then (2*p.1+1,t-trial) else (2*p.1,t)
+
+def rootDigits : ℕ → ℕ → ℕ × ℕ
+  | 0, _ => (0,0)
+  | n+1, x => digit (rootDigits n (x/4)) (x%4)
+
 end GalesNim.Threshold.Dam.Work

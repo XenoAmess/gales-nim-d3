@@ -11,15 +11,6 @@ prefix and its remainder. The implementation uses only shifts, addition,
 comparison and subtraction. Multiplication of two variable operands
 occurs in the proof of the invariant, not the update. -/
 
-def digit (p : ℕ × ℕ) (b : ℕ) : ℕ × ℕ :=
-  let t := 4*p.2+b
-  let trial := 4*p.1+1
-  if trial ≤ t then (2*p.1+1,t-trial) else (2*p.1,t)
-
-def rootDigits : ℕ → ℕ → ℕ × ℕ
-  | 0, _ => (0,0)
-  | n+1, x => digit (rootDigits n (x/4)) (x%4)
-
 theorem digits_correct (n x : ℕ) (fit : x < 4^n) :
     let p := rootDigits n x
     p.1^2+p.2=x ∧ p.2≤2*p.1 ∧ p.1<2^n := by

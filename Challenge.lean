@@ -24,6 +24,12 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 @[expose] public section
+-- Make the original modules' natural-number instances explicit.
+-- A larger import set otherwise changes their elaboration in the specification.
+local notation "articleSum" => (@List.sum Nat instAddNat
+  (@AddZero.toZero Nat (@AddZeroClass.toAddZero Nat (@AddMonoid.toAddZeroClass Nat Nat.instAddMonoid))))
+local notation "articleSup" => (@Finset.sup Nat _
+  (@Lattice.toSemilatticeSup Nat (@DistribLattice.toLattice Nat instDistribLatticeNat)) Nat.instOrderBot)
 namespace GalesNim.Threshold
 open Finset
 theorem mex_range_nonempty (options : Finset Nat) :
@@ -39,11 +45,11 @@ def reductions : List Nat → List (List Nat)
   | x :: xs =>
     ((List.range x).map fun y => y :: xs) ++ ((reductions xs).map fun ys => x :: ys)
 theorem reductions_sum_lt {xs ys : List Nat} (h : ys ∈ reductions xs) :
-    ys.sum < xs.sum := by sorry
+    (articleSum ys) < (articleSum xs) := by sorry
 def grundy (r : Nat) (xs : List Nat) : Nat :=
   if positiveCount xs ≤ r then 0
   else mex (((reductions xs).attach.map fun ⟨ys, _⟩ => grundy r ys).toFinset)
-termination_by xs.sum
+termination_by (articleSum xs)
 decreasing_by exact reductions_sum_lt ‹_›
 namespace Dam
 end Dam
@@ -153,13 +159,13 @@ structure Label (k : Nat) where
   live : 0 < q
 namespace Label
 variable {k : Nat}
-def rank (x : Label k) := x.X.sum + x.q
+def rank (x : Label k) := (articleSum x.X) + x.q
 def read (r h : Nat) (x : Label k) := G r h x.X x.q
 def down (x : Label k) (a : 1 < x.q) : Label k :=
-  ⟨x.X, x.q-1, x.valid, x.fits, by omega⟩
+  ⟨x.X, x.q-1, x.valid, x.fits, Nat.sub_pos_of_lt a⟩
 def remove (x : Label k) {i : Nat} (m : i ∈ x.X) : Label k :=
   ⟨x.X.erase i, x.q, fun y hy => x.valid y (List.mem_of_mem_erase hy),
-    by rw [List.length_erase_of_mem m]; have := x.fits; omega, x.live⟩
+    by rw [List.length_erase_of_mem m]; exact (Nat.sub_le _ _).trans x.fits, x.live⟩
 def shrink (x : Label k) {i : Nat} (m : i ∈ x.X) (b : Nat) (p : 0 < b) : Label k :=
   ⟨b :: x.X.erase i, x.q, by
     intro a ha
@@ -167,9 +173,8 @@ def shrink (x : Label k) {i : Nat} (m : i ∈ x.X) (b : Nat) (p : 0 < b) : Label
     · exact p
     · exact x.valid a (List.mem_of_mem_erase h),
     by rw [List.length_cons,List.length_erase_of_mem m]
-       have := x.fits
-       have : 0 < x.X.length := List.length_pos_of_mem m
-       omega, x.live⟩
+       rw [Nat.sub_add_cancel (List.length_pos_of_mem m)]
+       exact x.fits, x.live⟩
 def now (x y : Label k) : Prop :=
   (∃ h, y = x.down h) ∨
   (∃ i, ∃ m : i ∈ x.X, y = x.remove m) ∨
@@ -253,7 +258,7 @@ theorem obs_iff_all_paths {X Y : List Nat} {d r m u s n v : Nat} :
       readPath r path X m u = readPath s path Y n v := by sorry
 end Observations
 def AreaLaw (A : Nat) (C : Int) : Prop :=
-  ∀ {X : List Nat} {m u r d : Nat}, Valid X → X.sum = A →
+  ∀ {X : List Nat} {m u r d : Nat}, Valid X → (articleSum X) = A →
     0 < d → r < X.length+m+u →
     (↑(X.length+m+u-r) : Int) + ↑d + C ≤ ↑(min (X.length+m) r) →
     Obs d r X m u (r+2) X (m+2) u
@@ -266,24 +271,24 @@ open Finset
 theorem exists_tri (A : Nat) : ∃ D, Tri A D := by sorry
 theorem exists_triK (A k : Nat) : ∃ j, TriK A k j := by sorry
 theorem excess_distinct {X : List Nat} (ok : Valid X) :
-    (∑ i ∈ X.toFinset, i) + X.length ≤ X.sum + X.toFinset.card := by sorry
+    (∑ i ∈ X.toFinset, i) + X.length ≤ (articleSum X) + X.toFinset.card := by sorry
 theorem distinct_bound {X : List Nat} {A k D j : Nat}
-    (ok : Valid X) (len : X.length ≤ k) (deduct : X.sum - X.length ≤ A-k)
+    (ok : Valid X) (len : X.length ≤ k) (deduct : (articleSum X) - X.length ≤ A-k)
     (budget : k ≤ A) (tri : Tri A D) (trk : TriK A k j) :
     (∑ i ∈ X.toFinset, i) + 2 * X.toFinset.card ≤ min (A+2*D) (A-k+3*j) := by sorry
 theorem menu_card {X : List Nat} (r m u : Nat) (ok : Valid X) :
     (optionValues r (board X m u)).card ≤
     (∑ i ∈ X.toFinset, i) + 2*X.toFinset.card + 3 := by sorry
 theorem cap {X : List Nat} {A k D j r m u : Nat}
-    (ok : Valid X) (len : X.length ≤ k) (deduct : X.sum - X.length ≤ A-k)
+    (ok : Valid X) (len : X.length ≤ k) (deduct : (articleSum X) - X.length ≤ A-k)
     (budget : k ≤ A) (tri : Tri A D) (trk : TriK A k j) :
     grundy r (board X m u) ≤ min (A+2*D+3) (A-k+3*j+3) := by sorry
 end GalesNim.Threshold.Dam
 namespace GalesNim.Threshold.Dam
 variable {X : List Nat} {A k D j m u r Q d s : Nat}
-theorem remove_depth_star (ok : Valid X) (tj : TriK X.sum X.length j)
+theorem remove_depth_star (ok : Valid X) (tj : TriK (articleSum X) X.length j)
     (q : Q = X.length+m+u-r) (ev : s%2 = 0)
-    (room : Star X.sum X.length Q j + d + s ≤ min (X.length+m) r) :
+    (room : Star (articleSum X) X.length Q j + d + s ≤ min (X.length+m) r) :
     Obs d r X m u (r-s) X (m-s) u := by sorry
 theorem area_cost (td : Tri A D) :
     ∃ C : Int, IsLeast {z | AreaLaw A z} C ∧
@@ -330,7 +335,7 @@ theorem odd_discrepancy (n : Nat) (hn : 3≤n) (odd : n%2=1) :
       grundy (n+2+2) (board (shape n 2) 2 2) := by sorry
 end RootArea
 def RootAreaLaw (A C : Nat) : Prop :=
-  ∀ {X : List Nat} {m u r : Nat}, Valid X → X.sum = A → r < X.length+m+u →
+  ∀ {X : List Nat} {m u r : Nat}, Valid X → (articleSum X) = A → r < X.length+m+u →
     (X.length+m+u-r)+C ≤ min (X.length+m) r →
     grundy r (board X m u) = grundy (r+2) (board X (m+2) u)
 variable {A C D : Nat}
@@ -341,11 +346,11 @@ end GalesNim.Threshold.Dam
 namespace GalesNim.Threshold.Dam
 variable {A C d : Nat}
 def FixedAreaLaw (A d C : Nat) : Prop :=
-  ∀ {X : List Nat} {m u r : Nat}, Valid X → X.sum = A → r < X.length+m+u →
+  ∀ {X : List Nat} {m u r : Nat}, Valid X → (articleSum X) = A → r < X.length+m+u →
     X.length+m+u-r+d+C ≤ min (X.length+m) r →
     Obs d r X m u (r+2) X (m+2) u
 def InsideAreaLaw (A C : Nat) : Prop :=
-  ∀ {X : List Nat} {m u r : Nat}, Valid X → X.sum ≤ A → r < X.length+m+u →
+  ∀ {X : List Nat} {m u r : Nat}, Valid X → (articleSum X) ≤ A → r < X.length+m+u →
     X.length+m ≤ r → X.length+m+u-r+C ≤ X.length+m →
     grundy r (board X m u) = grundy (r+2) (board X (m+2) u)
 theorem fixed_area_iff_roots (hd : 0<d) :
@@ -356,10 +361,10 @@ open Finset
 variable {A a C d : ℕ}
 noncomputable def rootCost (a : ℕ) : ℕ :=
   Classical.choose (root_area_cost (exists_tri a).choose_spec)
-noncomputable def rootPrefix (A : ℕ) := (range (A+1)).sup rootCost
+noncomputable def rootPrefix (A : ℕ) := articleSup (range (A+1)) rootCost
 noncomputable def depthCost (A : ℕ) := max (A-1) (rootPrefix A)
 def FixedIntLaw (A d : ℕ) (c : ℤ) : Prop :=
-  ∀ {X : List ℕ} {m u r : ℕ}, Valid X → X.sum = A → r < X.length+m+u →
+  ∀ {X : List ℕ} {m u r : ℕ}, Valid X → (articleSum X) = A → r < X.length+m+u →
     (↑(X.length+m+u-r) : ℤ) + ↑d + c ≤ ↑(min (X.length+m) r) →
     Obs d r X m u (r+2) X (m+2) u
 theorem depthCost_min (ha : 1 ≤ A) :
@@ -447,7 +452,7 @@ theorem pair_card (X : List Nat) (r Q h : Nat) :
       (if h = 0 then 0 else width X r Q (h-1)) + width X r Q h := by sorry
 theorem peak_iff (X : List Nat) (r H Q budget : Nat) :
     (∀ h ≤ H, (pairPages X r Q h).card ≤ budget) ↔
-      (range (H+1)).sup (fun h =>
+      articleSup (range (H+1)) (fun h =>
         (if h = 0 then 0 else width X r Q (h-1)) + width X r Q h) ≤ budget := by sorry
 theorem layer_predecessor {r : Nat} {xs ys : List Nat} (edge : liveEdge r xs ys) :
     hardCount xs = hardCount ys + 1 ∨
@@ -494,7 +499,7 @@ theorem width_full {X : List Nat} {r h : Nat} (Q : Nat)
     width X r Q h = (diagrams X).card * Q := by sorry
 theorem peak_full {X : List Nat} {r H : Nat} (Q : Nat)
     (enough : X.length+1 ≤ min H r) :
-    (range (H+1)).sup (fun h => (pairPages X r Q h).card) =
+    articleSup (range (H+1)) (fun h => (pairPages X r Q h).card) =
     2 * ((diagrams X).card * Q) := by sorry
 theorem full_cost {X : List Nat} {H : Nat} (Q : Nat) (room : X.length ≤ H) :
     (table X H H Q).card + (∑ Y ∈ diagrams X, Y.length) * Q =
@@ -502,7 +507,7 @@ theorem full_cost {X : List Nat} {H : Nat} (Q : Nat) (room : X.length ≤ H) :
 theorem slots_ratio {X : List Nat} {H Q : Nat}
     (room : X.length+1 ≤ H) (live : 0 < Q) :
     ((table X H H Q).card : ℚ) /
-        ((range (H+1)).sup (fun h => (pairPages X H Q h).card) : Nat) =
+        (articleSup (range (H+1)) (fun h => (pairPages X H Q h).card) : Nat) =
       (1 / 2 : ℚ) * ((H : ℚ) + 1 -
         ((∑ Y ∈ diagrams X, Y.length : Nat) : ℚ) / (diagrams X).card) := by sorry
 end GalesNim.Threshold.Dam
@@ -593,7 +598,7 @@ open Finset
 abbrev Coord := List Nat × Nat
 abbrev Buffer := Finset (Coord × Nat)
 def lookupKey (buf : Buffer) (y : Coord) : Nat :=
-  buf.sup fun w => if w.1 = y then w.2 else 0
+  articleSup buf fun w => if w.1 = y then w.2 else 0
 def readBuffer (r h : Nat) (prev cur : Buffer) (ys : List Nat) : Nat :=
   if r < positiveCount ys then
     lookupKey (if hardCount ys = h then cur else prev) (key r ys).2
@@ -750,9 +755,8 @@ def scanLog (X : List ℕ) (r Q T : ℕ) : ℕ → ℕ → Buffer → Buffer →
       else scanLog X r Q T n (i+1) b c
 def jumpLog (X : List ℕ) (r m Q : ℕ) :=
   let a := sweep X r Q 0 ∅
-  visit X r Q 0 ++ (match X.length+m with
-    | 0 => []
-    | n+1 => visit X r Q 1 ++ scanLog X r Q (min (X.length+m) r) n 0 a (nextPage X r Q 0 a))
+  visit X r Q 0 ++ (Nat.casesOn (motive := fun _ => List Cell) (X.length+m) []
+    (fun n => visit X r Q 1 ++ scanLog X r Q (min (X.length+m) r) n 0 a (nextPage X r Q 0 a)))
 def capLog (X : List ℕ) (r m Q C : ℕ) :=
   let s := shift C (min (m+X.length) r)
   let e := r-s-(m-s+X.length)

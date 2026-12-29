@@ -326,12 +326,6 @@ theorem diagram_unique {Y X : List Nat} (vy : Valid Y) (vx : Valid X)
   rw [pos Y vy,pos X vx] at p
   exact List.Perm.eq_of_pairwise (fun a b _ _ la lb => Nat.le_antisymm lb la) sy sx p
 
-/-- Enumerate bounded lists, stopping whenever all the remaining
-padded parts are zero. Filtering for decreasing order follows below. -/
-def candidates : List Nat → Finset (List Nat)
-  | [] => {[]}
-  | x::X => insert [] (((Icc 1 x) ×ˢ candidates X).image fun p => p.1 :: p.2)
-
 theorem mem_candidates {Y X : List Nat} :
     Y ∈ candidates X ↔ Valid Y ∧ fits Y X := by
   induction X generalizing Y with

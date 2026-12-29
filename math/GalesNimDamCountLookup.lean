@@ -184,3 +184,10 @@ theorem fullValue_correct {X : List Nat} (sx : X.Pairwise (· ≥ ·)) (r m u : 
 #print axioms fullValue_correct
 
 end GalesNim.Threshold.Dam
+
+namespace GalesNim.Threshold.Dam.Work
+open Finset
+def schedule (X : List Nat) (r Q h : Nat) :=
+  ((layer X r Q h).image (fun y => packId (h,y))).sort
+
+end GalesNim.Threshold.Dam.Work

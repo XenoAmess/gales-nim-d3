@@ -26,9 +26,6 @@ def put (r h : Nat) (prev cur : Buffer) (i : Priority) : Buffer :=
   let vals := ((reductions (cell r p)).map (readBuffer r h prev cur)).toFinset
   insert (p.2, mex vals) cur
 
-def schedule (X : List Nat) (r Q h : Nat) :=
-  ((layer X r Q h).image (fun y => packId (h,y))).sort
-
 def sweep (X : List Nat) (r Q h : Nat) (prev : Buffer) : Buffer :=
   (schedule X r Q h).foldl (put r h prev) ∅
 
