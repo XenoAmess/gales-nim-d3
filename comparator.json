@@ -113,7 +113,8 @@
     "GalesNim.Threshold.Dam.Work.huge_example",
     "GalesNim.Threshold.Dam.xor_triple",
     "GalesNim.Threshold.Dam.enumerate_correct",
-    "GalesNim.Threshold.Dam.benchmark_counts"
+    "GalesNim.Threshold.Dam.benchmark_counts",
+    "GalesNim.Threshold.Dam.live_sample_count"
   ],
   "definition_names": [],
   "permitted_axioms": [

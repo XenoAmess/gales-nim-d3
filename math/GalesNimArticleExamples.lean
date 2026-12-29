@@ -131,4 +131,12 @@ theorem benchmark_counts :
   exact ⟨(f 80 (by decide)).1,fun H h => (f H h).2,
     Nat.add_right_cancel (show (table X 80 80 16).card + 32032 = 523952 + 32032 from (f 80 (by decide)).2),
     Nat.add_right_cancel (show (table Y 8 8 20).card + 160160 = 97240 + 160160 from g.2),rfl,by decide,rfl⟩
+
+/-- Each sorted positive row has exactly its length many live thresholds. -/
+theorem live_sample_count :
+    ((diagrams [7,7,7,7,7,7,7,7]).sigma fun xs => Finset.range xs.length).card = 45045 := by
+  rw [Finset.card_sigma]
+  simp only [Finset.card_range]
+  have e := bounded_count 7 [7,7,7,7,7,7,7] (fun i => i)
+  exact e.symm.trans (by decide +kernel)
 end GalesNim.Threshold.Dam

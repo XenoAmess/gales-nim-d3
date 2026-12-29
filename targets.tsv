@@ -111,3 +111,4 @@ ID	D3 statement or proof step	Lean declaration
 110	Theorem 8. Three-height XOR formula	GalesNim.Threshold.Dam.xor_triple
 111	§7. Exact weighted subdiagram and cell counts	GalesNim.Threshold.Dam.enumerate_correct
 112	§7. Exact weighted subdiagram and cell counts	GalesNim.Threshold.Dam.benchmark_counts
+113	§7. All live multiset and threshold pairs with up to eight heaps of heights one to seven	GalesNim.Threshold.Dam.live_sample_count

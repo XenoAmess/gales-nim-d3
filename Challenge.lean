@@ -949,4 +949,6 @@ theorem benchmark_counts :
     (∀ H, 6 ≤ H → (table X H H 16).card + 32032 = 429*(H+1)*16) ∧
     (table X 80 80 16).card = 523952 ∧ (table Y 8 8 20).card = 97240 ∧
     Star 21 6 16 6 = 79 ∧ Work.shift 79 2048 = 1968 ∧ 2*429*16=13728 := by sorry
+theorem live_sample_count :
+    ((diagrams [7,7,7,7,7,7,7,7]).sigma fun xs => Finset.range xs.length).card = 45045 := by sorry
 end GalesNim.Threshold.Dam

@@ -29,7 +29,7 @@ sources:
     in targets.tsv.
 status:
   scope: Theorem 1, Lemmas 2 and 3, Theorem 4, Corollary 5, Theorems 6 through 8, auxiliary bounds,
-    witnesses and the limit implication. The charged RAM model is explicit. Measurements and executable
+    witnesses, the exact live sample size and the limit implication. The charged RAM model is explicit. Measurements and executable
     performance are outside the mathematical specification.
   sorry_count: 0
   sorry_in_definitions: 0

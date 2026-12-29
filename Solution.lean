@@ -147,3 +147,4 @@ public import GalesNimThresholdSectionBoundary
 #print axioms GalesNim.Threshold.Dam.xor_triple
 #print axioms GalesNim.Threshold.Dam.enumerate_correct
 #print axioms GalesNim.Threshold.Dam.benchmark_counts
+#print axioms GalesNim.Threshold.Dam.live_sample_count
