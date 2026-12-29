@@ -15,3 +15,7 @@ MIT license. AI assistance included proof development, checking scripts, draftin
 The Zenodo reproduction archive contains the original locally checked Lean project. To make the comparison reproducible across modules, the public project pins the natural-number instances in Challenge and groups definitions that share generated matchers. It uses Nat.casesOn in the jump log and direct arithmetic lemmas for three label side conditions. The first 112 targets and the dependency pins are unchanged.
 
 The last target, GalesNim.Threshold.Dam.live_sample_count, specializes the weighted enumeration in Section 7. A subdiagram of the eight-by-seven rectangle is a descending list of at most eight positive heights bounded by seven. A list of length n has exactly n live thresholds, from 0 through n minus one. The empty list contributes none. The cardinality of the resulting dependent sum is 45,045. This checks the mathematical size of the exhaustive sample. The historical runs and timings are documented in the paper's data archive.
+
+## Sharing the finite counts
+
+The independent checker reached its memory limit during a direct check of the concrete tables. The new proof cancels the arithmetic offsets before substituting the concrete diagrams. The proof of the two numerical enumeration results now reuses 137 proved equalities for suffixes and upper bounds. The elementary lemmas beginSum, extendSum, and closeRow check each contribution and assemble the totals. Every equation is a Lean theorem. The specifications, all 113 targets and the toolchain are unchanged.
