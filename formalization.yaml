@@ -1,0 +1,509 @@
+version: v0.4
+project:
+  name: 'Computing Sprague–Grundy values in Gale''s Nim: Compression and sharp stabilization bounds'
+  description: With a variable stopping threshold, paired dependencies allow safe compression of a
+    Gale's Nim position. We formalize both value algorithms, the optimal rank onset for paired recurrences,
+    depth-dependent observations, and the reduction to root costs.
+  authors:
+  - Jin Xu
+  license: MIT
+  responsible_maintainers:
+  - Jin Xu
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 91A46
+  - 68Q25
+sources:
+- title: 'Computing Sprague–Grundy values in Gale''s Nim: Compression and sharp stabilization bounds'
+  type: article
+  id: 10.5281/zenodo.25755955
+  location: https://doi.org/10.5281/zenodo.25755955
+  relationship: formalizes
+  authors:
+  - Jin Xu
+  note: The numbered results and accompanying mathematical claims in D3 are mapped to declarations
+    in targets.tsv.
+status:
+  scope: Theorem 1, Lemmas 2 and 3, Theorem 4, Corollary 5, Theorems 6 through 8, auxiliary bounds,
+    witnesses and the limit implication. The charged RAM model is explicit. Measurements and executable
+    performance are outside the mathematical specification.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: AI agents assisted proof development, the Lean module migration, and assembly of the
+      Comparator project. The development also uses Lean and Mathlib tactics.
+  notes: The research program and scope were set by the author. The declaration and axiom checks are
+    automated.
+fidelity:
+  divergences: The refined cutoff B in the text is named Star. The bound on the compressed instance
+    and the parameterized bit bound have explicit constants. Distinct observations are formalized
+    by equality on every path prefix. No claim of implementation verification is made.
+review:
+  status: mechanically verified locally
+  notes: Lean 4.36.0 checked the local solution and its axiom closure. The independent specification
+    contains only the corresponding definitions and statement placeholders. The external mechanical
+    preflight is a separate step.
+alignment:
+  namespace: GalesNim.Threshold
+  statements:
+  - source: §1. Mex and termination (mex_range_nonempty)
+    lean: GalesNim.Threshold.mex_range_nonempty
+    module: Solution
+    status: proved
+  - source: §1. Mex and termination (reductions_sum_lt)
+    lean: GalesNim.Threshold.reductions_sum_lt
+    module: Solution
+    status: proved
+  - source: Lemma 3. Discrepancy retreat (retreat)
+    lean: GaleLayers.retreat
+    module: Solution
+    status: proved
+  - source: Theorem 4. Both onsets and witnesses at all positive ranks (targetRank)
+    lean: GaleLayers.targetRank
+    module: Solution
+    status: proved
+  - source: Theorem 4. Both onsets and witnesses at all positive ranks (sharpRank)
+    lean: GaleLayers.sharpRank
+    module: Solution
+    status: proved
+  - source: Theorem 4. Both onsets and witnesses at all positive ranks (attained)
+    lean: GaleLayers.Sharp.attained
+    module: Solution
+    status: proved
+  - source: §3. Failure of the value test without pairing (steps)
+    lean: GaleLayers.Unpaired.steps
+    module: Solution
+    status: proved
+  - source: §3. Failure of the value test without pairing (fails)
+    lean: GaleLayers.Unpaired.fails
+    module: Solution
+    status: proved
+  - source: §1. The stop rule and live recursion (grundy_at_terminal)
+    lean: GalesNim.Threshold.grundy_at_terminal
+    module: Solution
+    status: proved
+  - source: §1. The stop rule and live recursion (grundy_at_live)
+    lean: GalesNim.Threshold.grundy_at_live
+    module: Solution
+    status: proved
+  - source: §4. Invariance under adding surplus ones (grundy_pad_units)
+    lean: GalesNim.Threshold.grundy_pad_units
+    module: Solution
+    status: proved
+  - source: Theorem 8. XOR at surplus one (reductions_xor_ne)
+    lean: GalesNim.Threshold.reductions_xor_ne
+    module: Solution
+    status: proved
+  - source: Theorem 8. XOR at surplus one (reductions_xor_covers)
+    lean: GalesNim.Threshold.reductions_xor_covers
+    module: Solution
+    status: proved
+  - source: Theorem 8. XOR at surplus one (grundy_last_deletion)
+    lean: GalesNim.Threshold.grundy_last_deletion
+    module: Solution
+    status: proved
+  - source: §4. Rank descent and pairing of legal moves (low)
+    lean: GalesNim.Threshold.Dam.Label.low
+    module: Solution
+    status: proved
+  - source: §4. Rank descent and pairing of legal moves (pair)
+    lean: GalesNim.Threshold.Dam.Label.pair
+    module: Solution
+    status: proved
+  - source: §4. Rank descent and pairing of legal moves (menu)
+    lean: GalesNim.Threshold.Dam.Label.menu
+    module: Solution
+    status: proved
+  - source: §4 and §6. Comparison of cutoffs (dk_le)
+    lean: GalesNim.Threshold.Dam.dk_le
+    module: Solution
+    status: proved
+  - source: §4 and §6. Comparison of cutoffs (star_le)
+    lean: GalesNim.Threshold.Dam.star_le
+    module: Solution
+    status: proved
+  - source: Theorem 4. Prescribed-value onset (value_onset)
+    lean: GaleLayers.value_onset
+    module: Solution
+    status: proved
+  - source: §1 and §6. Maximal admissible indices (triK_max)
+    lean: GalesNim.Threshold.Dam.triK_max
+    module: Solution
+    status: proved
+  - source: §1 and §6. Maximal admissible indices (tri_max)
+    lean: GalesNim.Threshold.Dam.tri_max
+    module: Solution
+    status: proved
+  - source: Corollary 5. Moves and observation semantics (valid_next)
+    lean: GalesNim.Threshold.Dam.valid_next
+    module: Solution
+    status: proved
+  - source: Corollary 5. Moves and observation semantics (step_bounds)
+    lean: GalesNim.Threshold.Dam.step_bounds
+    module: Solution
+    status: proved
+  - source: Corollary 5. Moves and observation semantics (obs_iff_all_paths)
+    lean: GalesNim.Threshold.Dam.obs_iff_all_paths
+    module: Solution
+    status: proved
+  - source: Theorem 7. Necessary move label (area_counter)
+    lean: GalesNim.Threshold.Dam.area_counter
+    module: Solution
+    status: proved
+  - source: §4. Distinct parts and the option bound (exists_tri)
+    lean: GalesNim.Threshold.Dam.exists_tri
+    module: Solution
+    status: proved
+  - source: §4. Distinct parts and the option bound (exists_triK)
+    lean: GalesNim.Threshold.Dam.exists_triK
+    module: Solution
+    status: proved
+  - source: §4. Distinct parts and the option bound (excess_distinct)
+    lean: GalesNim.Threshold.Dam.excess_distinct
+    module: Solution
+    status: proved
+  - source: §4. Distinct parts and the option bound (distinct_bound)
+    lean: GalesNim.Threshold.Dam.distinct_bound
+    module: Solution
+    status: proved
+  - source: §4. Distinct parts and the option bound (menu_card)
+    lean: GalesNim.Threshold.Dam.menu_card
+    module: Solution
+    status: proved
+  - source: §4. Distinct parts and the option bound (cap)
+    lean: GalesNim.Threshold.Dam.cap
+    module: Solution
+    status: proved
+  - source: Corollary 5. Depth-preserving compression (remove_depth_star)
+    lean: GalesNim.Threshold.Dam.remove_depth_star
+    module: Solution
+    status: proved
+  - source: §6. Uniform positive-depth cost (area_cost)
+    lean: GalesNim.Threshold.Dam.area_cost
+    module: Solution
+    status: proved
+  - source: Theorem 8. Full surplus-two table including finite verification and extension (box)
+    lean: GalesNim.Threshold.Dam.RootArea.box
+    module: Solution
+    status: proved
+  - source: Theorem 8. Full surplus-two table including finite verification and extension (verify)
+    lean: GalesNim.Threshold.Dam.RootArea.verify
+    module: Solution
+    status: proved
+  - source: Theorem 8. Full surplus-two table including finite verification and extension (solve)
+    lean: GalesNim.Threshold.Dam.RootArea.solve
+    module: Solution
+    status: proved
+  - source: Theorem 8. Root discrepancies and least allowance (discrepancy)
+    lean: GalesNim.Threshold.Dam.RootArea.discrepancy
+    module: Solution
+    status: proved
+  - source: Theorem 8. Root discrepancies and least allowance (odd_discrepancy)
+    lean: GalesNim.Threshold.Dam.RootArea.odd_discrepancy
+    module: Solution
+    status: proved
+  - source: Theorem 8. Root discrepancies and least allowance (root_area_cost)
+    lean: GalesNim.Threshold.Dam.root_area_cost
+    module: Solution
+    status: proved
+  - source: Theorem 7. Fixed-depth and all-depth minima (fixed_area_iff_roots)
+    lean: GalesNim.Threshold.Dam.fixed_area_iff_roots
+    module: Solution
+    status: proved
+  - source: Theorem 7. Fixed-depth and all-depth minima (depthCost_min)
+    lean: GalesNim.Threshold.Dam.depthCost_min
+    module: Solution
+    status: proved
+  - source: Theorem 7. Fixed-depth and all-depth minima (root_depth_exact)
+    lean: GalesNim.Threshold.Dam.root_depth_exact
+    module: Solution
+    status: proved
+  - source: Conclusion. Prefix maximum and limit transfer (area_conclusion)
+    lean: GalesNim.Threshold.Dam.area_conclusion
+    module: Solution
+    status: proved
+  - source: Theorem 6. Least onset of labelled observations (sharp_labelled_onset)
+    lean: GalesNim.Threshold.Dam.sharp_labelled_onset
+    module: Solution
+    status: proved
+  - source: Lemma 2. Reachability, bijection and exact layer count (liveReach_iff)
+    lean: GalesNim.Threshold.Dam.liveReach_iff
+    module: Solution
+    status: proved
+  - source: Lemma 2. Reachability, bijection and exact layer count (table_bijective)
+    lean: GalesNim.Threshold.Dam.table_bijective
+    module: Solution
+    status: proved
+  - source: Lemma 2. Reachability, bijection and exact layer count (live_count)
+    lean: GalesNim.Threshold.Dam.live_count
+    module: Solution
+    status: proved
+  - source: Lemma 2. Reachability, bijection and exact layer count (live_layer_count)
+    lean: GalesNim.Threshold.Dam.live_layer_count
+    module: Solution
+    status: proved
+  - source: Lemma 2. Adjacent layers and peak (pair_card)
+    lean: GalesNim.Threshold.Dam.pair_card
+    module: Solution
+    status: proved
+  - source: Lemma 2. Adjacent layers and peak (peak_iff)
+    lean: GalesNim.Threshold.Dam.peak_iff
+    module: Solution
+    status: proved
+  - source: §2. Evaluation order and full table (layer_predecessor)
+    lean: GalesNim.Threshold.Dam.layer_predecessor
+    module: Solution
+    status: proved
+  - source: §2. Evaluation order and full table (earlier)
+    lean: GalesNim.Threshold.Dam.earlier
+    module: Solution
+    status: proved
+  - source: §2. Evaluation order and full table (fullValue_correct)
+    lean: GalesNim.Threshold.Dam.fullValue_correct
+    module: Solution
+    status: proved
+  - source: §2. Full rectangles and exact slot ratio (width_full)
+    lean: GalesNim.Threshold.Dam.width_full
+    module: Solution
+    status: proved
+  - source: §2. Full rectangles and exact slot ratio (peak_full)
+    lean: GalesNim.Threshold.Dam.peak_full
+    module: Solution
+    status: proved
+  - source: §2. Full rectangles and exact slot ratio (full_cost)
+    lean: GalesNim.Threshold.Dam.full_cost
+    module: Solution
+    status: proved
+  - source: §2. Full rectangles and exact slot ratio (slots_ratio)
+    lean: GalesNim.Threshold.Dam.slots_ratio
+    module: Solution
+    status: proved
+  - source: Theorem 6. Saturation, proper subdiagrams and diagonal values (saturated_read)
+    lean: GalesNim.Threshold.Dam.saturated_read
+    module: Solution
+    status: proved
+  - source: Theorem 6. Saturation, proper subdiagrams and diagonal values (diagonal_seed)
+    lean: GalesNim.Threshold.Dam.diagonal_seed
+    module: Solution
+    status: proved
+  - source: Theorem 6. Saturation, proper subdiagrams and diagonal values (diagonal_full)
+    lean: GalesNim.Threshold.Dam.diagonal_full
+    module: Solution
+    status: proved
+  - source: §1. False extrapolation (root_test_fails)
+    lean: GalesNim.Threshold.Dam.root_test_fails
+    module: Solution
+    status: proved
+  - source: Theorem 1. Pair removal and trimming arithmetic (shift_spec)
+    lean: GalesNim.Threshold.Dam.Work.shift_spec
+    module: Solution
+    status: proved
+  - source: Theorem 1. Pair removal and trimming arithmetic (compress_bounds)
+    lean: GalesNim.Threshold.Dam.Work.compress_bounds
+    module: Solution
+    status: proved
+  - source: Theorem 1. Pair removal and trimming arithmetic (trim_bounds)
+    lean: GalesNim.Threshold.Dam.Work.trim_bounds
+    module: Solution
+    status: proved
+  - source: §2. Determinism and propagation (paired_common)
+    lean: GalesNim.Threshold.Dam.Work.paired_common
+    module: Solution
+    status: proved
+  - source: §2. Determinism and propagation (even_repeat)
+    lean: GalesNim.Threshold.Dam.Work.even_repeat
+    module: Solution
+    status: proved
+  - source: §2. Layer schedule and update (schedule_length)
+    lean: GalesNim.Threshold.Dam.Work.schedule_length
+    module: Solution
+    status: proved
+  - source: §2. Layer schedule and update (sweep_correct)
+    lean: GalesNim.Threshold.Dam.Work.sweep_correct
+    module: Solution
+    status: proved
+  - source: Theorem 1. Every admissible even removal (remove_pairs)
+    lean: GalesNim.Threshold.Dam.Work.remove_pairs
+    module: Solution
+    status: proved
+  - source: Theorem 1. Repeat detection and compressed evaluation (compare_pages)
+    lean: GalesNim.Threshold.Dam.Work.compare_pages
+    module: Solution
+    status: proved
+  - source: Theorem 1. Repeat detection and compressed evaluation (jump_correct)
+    lean: GalesNim.Threshold.Dam.Work.jump_correct
+    module: Solution
+    status: proved
+  - source: Theorem 1. Repeat detection and compressed evaluation (roll_correct)
+    lean: GalesNim.Threshold.Dam.Work.roll_correct
+    module: Solution
+    status: proved
+  - source: Theorem 1. Repeat detection and compressed evaluation (trim_correct)
+    lean: GalesNim.Threshold.Dam.Work.trim_correct
+    module: Solution
+    status: proved
+  - source: Theorem 1. Repeat detection and compressed evaluation (cap_correct)
+    lean: GalesNim.Threshold.Dam.Work.cap_correct
+    module: Solution
+    status: proved
+  - source: §4. Exact read count (reads_card)
+    lean: GalesNim.Threshold.Dam.Work.reads_card
+    module: Solution
+    status: proved
+  - source: §4. Exact read count (board_reads)
+    lean: GalesNim.Threshold.Dam.Work.board_reads
+    module: Solution
+    status: proved
+  - source: §4. Setup, time, storage and working precision (setup_bound)
+    lean: GalesNim.Threshold.Dam.Work.setup_bound
+    module: Solution
+    status: proved
+  - source: §4. Setup, time, storage and working precision (charge_bound)
+    lean: GalesNim.Threshold.Dam.Work.charge_bound
+    module: Solution
+    status: proved
+  - source: §4. Setup, time, storage and working precision (time_bound)
+    lean: GalesNim.Threshold.Dam.Work.time_bound
+    module: Solution
+    status: proved
+  - source: §4. Setup, time, storage and working precision (space_bound)
+    lean: GalesNim.Threshold.Dam.Work.space_bound
+    module: Solution
+    status: proved
+  - source: §4. Setup, time, storage and working precision (working_bits_suffice)
+    lean: GalesNim.Threshold.Dam.Work.working_bits_suffice
+    module: Solution
+    status: proved
+  - source: §4. Setup, time, storage and working precision (jump_word_cost)
+    lean: GalesNim.Threshold.Dam.Work.jump_word_cost
+    module: Solution
+    status: proved
+  - source: Theorem 1. Digit processing and the bit charge model (digits_correct)
+    lean: GalesNim.Threshold.Dam.Work.digits_correct
+    module: Solution
+    status: proved
+  - source: Theorem 1. Digit processing and the bit charge model (digit_width)
+    lean: GalesNim.Threshold.Dam.Work.digit_width
+    module: Solution
+    status: proved
+  - source: Theorem 1. Digit processing and the bit charge model (repeatIndex_correct)
+    lean: GalesNim.Threshold.Dam.Work.repeatIndex_correct
+    module: Solution
+    status: proved
+  - source: Theorem 1. Digit processing and the bit charge model (quadratic_setup)
+    lean: GalesNim.Threshold.Dam.Work.quadratic_setup
+    module: Solution
+    status: proved
+  - source: Theorem 1. Digit processing and the bit charge model (computed_cap)
+    lean: GalesNim.Threshold.Dam.Work.computed_cap
+    module: Solution
+    status: proved
+  - source: §2. In-place comparison and two buffers (overlay_card)
+    lean: GalesNim.Threshold.Dam.Work.overlay_card
+    module: Solution
+    status: proved
+  - source: §2. In-place comparison and two buffers (overwrite_compare)
+    lean: GalesNim.Threshold.Dam.Work.overwrite_compare
+    module: Solution
+    status: proved
+  - source: §2. In-place comparison and two buffers (old_and_new_slots)
+    lean: GalesNim.Threshold.Dam.Work.old_and_new_slots
+    module: Solution
+    status: proved
+  - source: Theorem 1 and §4. Both algorithms and a value test (cutoff_algorithms)
+    lean: GalesNim.Threshold.Dam.Work.cutoff_algorithms
+    module: Solution
+    status: proved
+  - source: Theorem 1 and §4. Both algorithms and a value test (target_value_test)
+    lean: GalesNim.Threshold.Dam.Work.target_value_test
+    module: Solution
+    status: proved
+  - source: §4. Index size and staircase lower bound (length_lt_shapes)
+    lean: GalesNim.Threshold.Dam.length_lt_shapes
+    module: Solution
+    status: proved
+  - source: §4. Index size and staircase lower bound (stairs_area)
+    lean: GalesNim.Threshold.Dam.stairs_area
+    module: Solution
+    status: proved
+  - source: §4. Index size and staircase lower bound (stairs_lower)
+    lean: GalesNim.Threshold.Dam.stairs_lower
+    module: Solution
+    status: proved
+  - source: §4. Index size and staircase lower bound (stairs_sqrt_lower)
+    lean: GalesNim.Threshold.Dam.stairs_sqrt_lower
+    module: Solution
+    status: proved
+  - source: §7. Repeated and sparse examples (repeated_example)
+    lean: GalesNim.Threshold.Dam.repeated_example
+    module: Solution
+    status: proved
+  - source: §4. Euler product and square-root exponential bound (diagrams_sqrt_bound)
+    lean: GalesNim.Threshold.Dam.diagrams_sqrt_bound
+    module: Solution
+    status: proved
+  - source: §4. Euler product and square-root exponential bound (partition_hasProd)
+    lean: GalesNim.Threshold.Dam.partition_hasProd
+    module: Solution
+    status: proved
+  - source: §4. Euler product and square-root exponential bound (partition_log_series)
+    lean: GalesNim.Threshold.Dam.partition_log_series
+    module: Solution
+    status: proved
+  - source: §4. Euler product and square-root exponential bound (diagrams_infinite_product)
+    lean: GalesNim.Threshold.Dam.diagrams_infinite_product
+    module: Solution
+    status: proved
+  - source: §4. Sharpened onset for the common rectangle (sharp_rectangle)
+    lean: GalesNim.Threshold.Dam.sharp_rectangle
+    module: Solution
+    status: proved
+  - source: Theorem 1. Explicit stone bound and value preservation (stone_count)
+    lean: GalesNim.Threshold.Dam.stone_count
+    module: Solution
+    status: proved
+  - source: Theorem 1. Explicit stone bound and value preservation (reduce_to_stones)
+    lean: GalesNim.Threshold.Dam.Work.reduce_to_stones
+    module: Solution
+    status: proved
+  - source: Theorem 1. Combined parameter bound including zero area (polynomial_charge)
+    lean: GalesNim.Threshold.Dam.Work.polynomial_charge
+    module: Solution
+    status: proved
+  - source: Theorem 1. Combined parameter bound including zero area (all_diagrams)
+    lean: GalesNim.Threshold.Dam.Work.all_diagrams
+    module: Solution
+    status: proved
+  - source: Theorem 1. Combined parameter bound including zero area (article_bits)
+    lean: GalesNim.Threshold.Dam.Work.article_bits
+    module: Solution
+    status: proved
+  - source: §4. Huge input and its 64-stone representative (huge_example)
+    lean: GalesNim.Threshold.Dam.Work.huge_example
+    module: Solution
+    status: proved
+  - source: Theorem 8. Three-height XOR formula (xor_triple)
+    lean: GalesNim.Threshold.Dam.xor_triple
+    module: Solution
+    status: proved
+  - source: §7. Exact weighted subdiagram and cell counts (enumerate_correct)
+    lean: GalesNim.Threshold.Dam.enumerate_correct
+    module: Solution
+    status: proved
+  - source: §7. Exact weighted subdiagram and cell counts (benchmark_counts)
+    lean: GalesNim.Threshold.Dam.benchmark_counts
+    module: Solution
+    status: proved
